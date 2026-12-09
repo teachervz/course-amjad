@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الذكاء الاصطناعي في التعليم | عرض تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/studio.css">
+<style>
+  /* ===== الشريحة الترحيبية ===== */
+  .hero-title .k.ai{background:linear-gradient(135deg,#13C6A3,#3DA5FF);transform:rotate(-2deg)}
+  .hero-title .k.ed{background:linear-gradient(135deg,#FF8A3D,#FF5FA2);transform:rotate(2deg)}
+  .ai-art{position:relative;width:100%;max-width:460px;margin:auto;background:#fff;border-radius:28px;box-shadow:0 24px 60px rgba(23,21,58,.18);padding:22px;display:flex;flex-direction:column;gap:14px;font-size:17px}
+  .ai-art .ai-head{display:flex;align-items:center;gap:10px;font-weight:700;color:#17153A}
+  .ai-art .ai-head i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;background:linear-gradient(135deg,#13C6A3,#3DA5FF)}
+  .ai-art .msg{padding:12px 16px;border-radius:18px;line-height:1.7;max-width:88%}
+  .ai-art .me{align-self:flex-start;background:#EEF0FF;color:#17153A;border-bottom-right-radius:4px}
+  .ai-art .bot{align-self:flex-end;background:#17153A;color:#fff;border-bottom-left-radius:4px}
+  .ai-art .bot b{color:#7CF0D6}
+  .ai-art .typing{align-self:flex-end;display:flex;gap:6px;padding:12px 16px;background:#F1F1F6;border-radius:18px}
+  .ai-art .typing span{width:8px;height:8px;border-radius:50%;background:#8C8AA8;animation:aiDot 1.2s infinite}
+  .ai-art .typing span:nth-child(2){animation-delay:.2s}.ai-art .typing span:nth-child(3){animation-delay:.4s}
+  .ai-art .who{position:absolute;top:-14px;left:22px;background:#FF5FA2;color:#fff;font-size:13px;padding:4px 12px;border-radius:12px}
+  @keyframes aiDot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+
+  /* ===== قوالب السرد ===== */
+  .st-lead{font-size:32px;line-height:1.8;color:#17153A;background:#fff;border-radius:28px;padding:26px 36px;box-shadow:0 10px 30px rgba(23,21,58,.08);border-right:10px solid var(--c,#5B5BF7);margin:0 0 24px}
+  .st-lead b{color:var(--c,#5B5BF7)}
+  .st-grid{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:22px}
+  .st-item{background:#fff;border-radius:26px;padding:20px 26px 20px;box-shadow:0 10px 30px rgba(23,21,58,.08);border-top:8px solid var(--c);display:flex;flex-direction:column;gap:10px}
+  .st-item .si-ic{font-size:50px;line-height:1}
+  .st-item .si-t{font-size:32px;font-weight:700;color:var(--c)}
+  .st-item .si-t small{display:block;font-size:18px;font-weight:500;color:#8C8AA8;direction:ltr;text-align:right}
+  .st-item p{margin:0;font-size:25px;line-height:1.65;color:#3A3860}
+  .st-item .si-ex{margin-top:auto;font-size:22px;line-height:1.6;background:#F4F4FB;border-radius:16px;padding:12px 16px;color:#17153A}
+  .st-note{margin-top:24px;display:flex;gap:16px;align-items:flex-start;font-size:27px;line-height:1.7;background:linear-gradient(135deg,#FFF6E8,#FFEFF6);border-radius:24px;padding:20px 28px;color:#17153A}
+  .st-note .ni{font-size:40px;line-height:1.1}
+
+  .flow{display:flex;gap:14px;align-items:stretch}
+  .flow .fl{flex:1;background:#fff;border-radius:26px;padding:26px 22px 22px;box-shadow:0 10px 30px rgba(23,21,58,.08);position:relative;display:flex;flex-direction:column;gap:10px;border-bottom:8px solid var(--c)}
+  .flow .fl-n{position:absolute;top:-20px;right:20px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:22px}
+  .flow .fl-ic{font-size:50px;line-height:1;margin-top:6px}
+  .flow .fl-t{font-size:32px;font-weight:700;color:var(--c)}
+  .flow .fl-t small{display:block;font-size:18px;color:#8C8AA8;font-weight:500}
+  .flow p{margin:0;font-size:25px;line-height:1.65;color:#3A3860}
+  .flow .fl-ex{margin-top:auto;font-size:22px;line-height:1.6;background:#F4F4FB;border-radius:14px;padding:12px 14px;color:#17153A}
+  .flow .fl-arr{align-self:center;font-size:34px;color:#B9B7D3}
+
+  .tbl{width:100%;border-collapse:separate;border-spacing:0 12px;font-size:26px}
+  .tbl th{font-size:30px;padding:16px 22px;color:#fff;border-radius:18px}
+  .tbl th:first-child{background:transparent}
+  .tbl td{background:#fff;padding:16px 22px;line-height:1.55;color:#17153A;box-shadow:0 6px 18px rgba(23,21,58,.06)}
+  .tbl td:first-child{font-weight:700;border-radius:0 18px 18px 0;width:17%;color:#3B36C9}
+  .tbl td:last-child{border-radius:18px 0 0 18px}
+  .tbl td.bad{color:#B3402E}.tbl td.good{color:#1F7A50}
+
+  .chat{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+  .chat-box{background:#fff;border-radius:30px;padding:26px;box-shadow:0 14px 40px rgba(23,21,58,.12);display:flex;flex-direction:column;gap:16px}
+  .chat-box .cb-h{display:flex;gap:12px;align-items:center;font-weight:700;color:#17153A;font-size:24px}
+  .chat-box .cb-h i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#13C6A3,#3DA5FF)}
+  .chat-box .m{padding:16px 22px;border-radius:24px;line-height:1.7;font-size:24px;max-width:94%}
+  .chat-box .m.u{align-self:flex-start;background:#EEF0FF;color:#17153A;border-bottom-right-radius:4px}
+  .chat-box .m.a{align-self:flex-end;background:#17153A;color:#fff;border-bottom-left-radius:4px}
+  .chat-box .m.a b{color:#7CF0D6}
+  .chat-box mark{background:none;border-bottom:4px solid var(--c);color:inherit;padding:0 2px;font-weight:600}
+  .chat-side{display:flex;flex-direction:column;gap:14px}
+  .chat-side .cs{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 8px 24px rgba(23,21,58,.07);border-right:8px solid var(--c);font-size:24px;line-height:1.55;color:#3A3860}
+  .chat-side .cs b{color:var(--c);font-size:27px}
+
+  .duel{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+  .du{display:flex;flex-direction:column;gap:12px}
+  .du-h{background:var(--c);color:#fff;font-weight:700;font-size:28px;padding:12px 22px;border-radius:18px;text-align:center}
+  .du .chat-box{flex:1;padding:20px;gap:12px}
+  .du .chat-box .m{font-size:22px;padding:12px 18px;max-width:100%}
+  .du-v{background:#fff;border-right:8px solid var(--c);border-radius:18px;padding:12px 20px;font-size:22px;line-height:1.6;color:#17153A;box-shadow:0 8px 24px rgba(23,21,58,.07)}
+  .fcard{display:flex;align-items:center;gap:14px;background:#fff;color:#17153A;border-radius:16px;padding:12px 16px;margin-top:8px}
+  .fcard .fi{font-size:40px}
+  .fcard b{display:block;color:#17153A!important;font-size:21px}
+  .fcard small{color:#6B6990;font-size:17px}
+  .fcard .dl{margin-right:auto;background:#2E9E68;color:#fff;border-radius:12px;padding:6px 14px;font-size:18px}
+  .chat-box .m.shot{padding:0;max-width:100%;align-self:stretch;background:none;border-radius:16px;overflow:hidden;border:2px solid #E6E5F0;height:270px}
+  .chat-box .m.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .chat-box .m.shot.fit{height:280px;background:#fff}
+  .chat-box .m.shot.fit img{object-fit:contain}
+  .chat-box .m.shot{cursor:zoom-in;position:relative}
+  .chat-box .m.shot::after{content:'🔍 اضغطي للتكبير';position:absolute;bottom:10px;left:10px;background:rgba(23,21,58,.8);color:#fff;font-size:16px;padding:5px 12px;border-radius:10px;pointer-events:none}
+  #zoomBox{position:fixed;inset:0;z-index:9999;background:rgba(13,12,35,.88);display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:2vh 2vw}
+  #zoomBox.open{display:flex;animation:zIn .25s ease}
+  #zoomBox img{max-width:96vw;max-height:94vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#fff}
+  #zoomBox .zx{position:absolute;top:18px;left:22px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+  @keyframes zIn{from{opacity:0}to{opacity:1}}
+  .gal{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:24px}
+  .gal-i{background:#fff;border-radius:24px;padding:16px 16px 18px;box-shadow:0 10px 30px rgba(23,21,58,.08);border-top:8px solid var(--c);display:flex;flex-direction:column;gap:10px}
+  .gal-img{height:330px;border-radius:14px;overflow:hidden;border:2px solid #E6E5F0;cursor:zoom-in;position:relative;background:#fff}
+  .gal-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .gal-img::after{content:'🔍 اضغطي للتكبير';position:absolute;bottom:10px;left:10px;background:rgba(23,21,58,.8);color:#fff;font-size:16px;padding:5px 12px;border-radius:10px;pointer-events:none}
+  .gal-t{font-size:28px;font-weight:700;color:var(--c)}
+  .gal-i p{margin:0;font-size:23px;line-height:1.6;color:#3A3860}
+  .messy{opacity:.85;font-size:19px!important;line-height:1.6}
+</style>
+</head>
+<body>
+<script>
+/* ==========================================================================
+   ⭐ دورة الذكاء الاصطناعي في التعليم — اللقاء الأول: مدخل إلى الذكاء الاصطناعي في التعليم
+   --------------------------------------------------------------------------
+   • عرض سردي (شرح متسلسل) — مبني على قالب دروس التصميم الرقمي
+   • عدّلي المحتوى من هنا فقط — المحرك المشترك في assets/studio.js
+   • قوالب السرد: story (بطاقات) · flow (خطوات) · table (جدول) · chat (مثال محادثة)
+   ========================================================================== */
+
+const LESSON_ID = 'ai-edu-1';
+const LESSON = {
+  title:    'مدخل إلى الذكاء الاصطناعي في التعليم',
+  fullTitle:'مدخل إلى الذكاء الاصطناعي التوليدي وتوظيفه في التعليم بأمان',
+  lessonNo: 'اللقاء الأول',
+  unit:     'الوحدة الأولى: الذكاء الاصطناعي والمعلم',
+  subject:  'الذكاء الاصطناعي في التعليم',
+  teacher:  'أ. أمجاد القحطاني',
+  school:   'دورة الذكاء الاصطناعي في التعليم',
+  heroTitle:'الذكاء الاصطناعي <span class="k ai">AI</span><br>في التعليم <span class="k ed">EDU</span>',
+  abLabel:  'Slide',
+  teams:    [],
+  compMode: 'none',
+  drawMode: 'none',
+  print: {
+    concepts:'الذكاء الاصطناعي – الذكاء الاصطناعي التوليدي – الأمر النصي (Prompt) – التحسين بالمحادثة – الهلوسة – خصوصية البيانات – النزاهة الأكاديمية',
+    tools:'العرض التفاعلي، السبورة الذكية، جهاز الحاسب، أداة محادثة بالذكاء الاصطناعي (مثل ChatGPT أو Gemini أو Claude أو Copilot) للعرض المباشر',
+    homework:'اختاري درسًا ستدرّسينه الأسبوع القادم، واكتبي أمرًا نصيًا كاملًا (الدور + المهمة + السياق + الصيغة + القيود) لتوليد نشاط أو تقويم له، ثم راجعي الناتج وعدّليه، وأحضري الأمر والناتج قبل التعديل وبعده في اللقاء القادم.'
+  }
+};
+
+const GOALS = {
+  g0:'التهيئة',
+  g1:'أن تعرّف المتدربة الذكاء الاصطناعي والذكاء الاصطناعي التوليدي وتذكر مجالات توظيفه في التعليم',
+  g2:'أن تصوغ المتدربة أمرًا نصيًا (Prompt) فعّالًا لمهمة تعليمية باستخدام عناصره الخمسة',
+  g3:'أن تميّز المتدربة بين الاستخدام الآمن والاستخدام الخطِر للذكاء الاصطناعي في المدرسة',
+  g4:'الختام'
+};
+
+/* رسمة الشريحة الترحيبية */
+window.HERO_ART = () => `<div class="ai-art">
+  <span class="who">✨ مساعد ذكي</span>
+  <div class="ai-head"><i>🤖</i> المساعد التعليمي</div>
+  <div class="msg me">اكتب لي 5 أسئلة اختيار من متعدد عن دورة الماء لطالبات الصف الرابع 💧</div>
+  <div class="msg bot">بكل سرور! إليكِ <b>5 أسئلة</b> متدرجة الصعوبة مع مفتاح الإجابة… ✅</div>
+  <div class="msg me">ممتاز! والآن نسخة مبسطة لطالبة تحتاج دعمًا 🌱</div>
+  <div class="typing"><span></span><span></span><span></span></div>
+</div>`;
+
+/* ---------- قوالب السرد: كل المحتوى يظهر مباشرة دون فراغات أو تخمين ---------- */
+window.R_EXT = {
+  story:{ html:s=>`
+    ${s.lead?`<p class="st-lead rv" style="--c:${s.color||'#5B5BF7'}">${s.lead}</p>`:''}
+    ${s.items?`<div class="st-grid" style="--n:${s.cols||Math.min(s.items.length,3)}">${s.items.map(it=>`<div class="st-item rv" style="--c:${it.color||'#5B5BF7'}">
+      <div class="si-ic">${it.icon}</div><div class="si-t">${it.t}${it.en?`<small>${it.en}</small>`:''}</div>${it.d?`<p>${it.d}</p>`:''}${it.ex?`<div class="si-ex">${it.ex}</div>`:''}</div>`).join('')}</div>`:''}
+    ${s.note?`<div class="st-note rv"><span class="ni">${s.noteIcon||'💡'}</span><div>${s.note}</div></div>`:''}` },
+  flow:{ html:s=>`
+    ${s.lead?`<p class="st-lead rv" style="--c:${s.color||'#5B5BF7'}">${s.lead}</p>`:''}
+    <div class="flow">${s.steps.map((it,k)=>`${k?'<span class="fl-arr rv">←</span>':''}<div class="fl rv" style="--c:${it.color}"><span class="fl-n">${k+1}</span>
+      <div class="fl-ic">${it.icon}</div><div class="fl-t">${it.t}${it.en?`<small>${it.en}</small>`:''}</div>${it.d?`<p>${it.d}</p>`:''}${it.ex?`<div class="fl-ex">${it.ex}</div>`:''}</div>`).join('')}</div>
+    ${s.note?`<div class="st-note rv"><span class="ni">${s.noteIcon||'💡'}</span><div>${s.note}</div></div>`:''}` },
+  table:{ html:s=>`
+    ${s.lead?`<p class="st-lead rv" style="--c:${s.color||'#5B5BF7'}">${s.lead}</p>`:''}
+    <table class="tbl"><thead class="rv"><tr><th></th>${s.cols.map(c=>`<th style="background:${c.color}">${c.t}</th>`).join('')}</tr></thead>
+    <tbody>${s.rows.map(r=>`<tr class="rv"><td>${r.k}</td>${r.v.map((v,k)=>`<td class="${s.cls?s.cls[k]:''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    ${s.note?`<div class="st-note rv"><span class="ni">${s.noteIcon||'💡'}</span><div>${s.note}</div></div>`:''}` },
+  chat:{ html:s=>`<div class="chat">
+    <div class="chat-box rv"><div class="cb-h"><i>🤖</i> ${s.tool||'المساعد الذكي'}</div>${s.msgs.map(m=>`<div class="m ${m.who}">${m.t}</div>`).join('')}</div>
+    <div class="chat-side">${s.side.map(x=>`<div class="cs rv" style="--c:${x.color}"><b>${x.t}</b><br>${x.d}</div>`).join('')}</div></div>` },
+  gallery:{ html:s=>`<div class="gal" style="--n:${s.items.length}">${s.items.map(it=>`<div class="gal-i rv" style="--c:${it.color}">
+      <div class="gal-img zoomable"><img src="${it.img}" alt=""></div><div class="gal-t">${it.t}</div><p>${it.d}</p></div>`).join('')}</div>
+    ${s.note?`<div class="st-note rv"><span class="ni">${s.noteIcon||'💡'}</span><div>${s.note}</div></div>`:''}` },
+  duel:{ html:s=>`<div class="duel">${s.sides.map(d=>`<div class="du rv" style="--c:${d.color}">
+    <div class="du-h">${d.label}</div>
+    <div class="chat-box"><div class="cb-h"><i>🤖</i> ${d.tool||s.tool||'Claude / ChatGPT'}</div>${d.msgs.map(m=>`<div class="m ${m.who}">${m.t}</div>`).join('')}</div>
+    <div class="du-v">${d.verdict}</div></div>`).join('')}</div>` }
+};
+
+const C = { navy:'#17153A', blue:'#5B5BF7', teal:'#13C6A3', orange:'#FF8A3D', pink:'#FF5FA2', sky:'#3DA5FF', violet:'#9B5CF6', red:'#E2553F', green:'#2E9E68' };
+
+const SLIDES = [
+
+  { id:'s-title', type:'title', anim:'zoom', name:'الشريحة الترحيبية', start:'🤖 لنبدأ',
+    subtitle:'مساعد لا يتعب… يكتب ويلخّص ويقترح في ثوانٍ ✨ لكن <b>المعلمة هي القائدة</b>. اليوم نتعرف كيف نوظّفه بذكاء وأمان.',
+    prep:{ min:1, goal:'g0', st:'الترحيب', t:'ترحّب المدربة بالمتدربات وتعرض عنوان اللقاء.', s:'تستعد المتدربات.', ev:'—' } },
+
+  { id:'s-goals', type:'objectives', tag:'🎯 أهداف اللقاء', title:'بنهاية هذا اللقاء ستكونين قادرة على:',
+    goals:[
+      { icon:'🤖', t:'تعريف الذكاء الاصطناعي والذكاء الاصطناعي التوليدي وذكر مجالات توظيفه في التعليم' },
+      { icon:'✍️', t:'صياغة أمر نصي (Prompt) فعّال لمهمة تعليمية باستخدام عناصره الخمسة' },
+      { icon:'🛡️', t:'التمييز بين الاستخدام الآمن والاستخدام الخطِر للذكاء الاصطناعي في المدرسة' }
+    ], hint:'نعود لهذه الأهداف في نهاية اللقاء ✓',
+    prep:{ min:1, goal:'g0', st:'عرض الأهداف', t:'تعرض المدربة أهداف اللقاء.', s:'تطّلع المتدربات على الأهداف.', ev:'—' } },
+
+  /* ===================== أولًا: ما الذكاء الاصطناعي؟ ===================== */
+
+  { id:'s-around', type:'story', tag:'🌍 أولًا: الذكاء الاصطناعي من حولنا', title:'نستخدمه كل يوم… دون أن ننتبه',
+    lead:'الذكاء الاصطناعي ليس شيئًا جديدًا علينا؛ فهو يعمل خلف كثير من التطبيقات التي نستخدمها يوميًا:',
+    cols:4, items:[
+      { icon:'⌨️', t:'لوحة المفاتيح الذكية', color:C.blue, d:'تقترح الكلمة التالية أثناء الكتابة بناءً على أنماط الكتابة.' },
+      { icon:'🎬', t:'أنظمة التوصية', color:C.pink, d:'منصات الفيديو والتسوق تقترح ما يناسب اهتماماتكِ من سجل استخدامكِ.' },
+      { icon:'🗺️', t:'تطبيقات الخرائط', color:C.teal, d:'تحلل بيانات الزحام لحظيًا وتقترح أسرع طريق.' },
+      { icon:'🗣️', t:'المساعدات الصوتية', color:C.orange, d:'تفهم الأوامر المنطوقة وتنفذها: «اضبط منبهًا الساعة السادسة».' }
+    ],
+    prep:{ min:2, goal:'g1', st:'العرض والربط بالواقع', t:'تعرض المدربة أمثلة من الحياة اليومية تمهيدًا للتعريف.', s:'تتابع المتدربات وتربط الأمثلة بتجاربهن.', ev:'—' } },
+
+  { id:'s-def', type:'story', tag:'🤖 التعريف', title:'ما هو الذكاء الاصطناعي؟', color:C.blue,
+    lead:'<b>الذكاء الاصطناعي Artificial Intelligence (AI)</b> فرع من علوم الحاسب يهدف إلى بناء أنظمة تحاكي <b>الذكاء البشري</b> في التعلم والفهم واتخاذ القرار، من خلال تحليل كميات ضخمة من <b>البيانات</b> واستخلاص <b>الأنماط</b> منها.',
+    items:[
+      { icon:'📚', t:'يتعلّم', color:C.blue, d:'من الأمثلة والبيانات بدلًا من برمجة كل خطوة يدويًا.' },
+      { icon:'🧠', t:'يفهم', color:C.teal, d:'اللغة والصور والأصوات ويتعرف على ما فيها.' },
+      { icon:'🎯', t:'يقرر ويتنبأ', color:C.orange, d:'يقترح أو يتوقع النتيجة الأرجح بناءً على ما تعلّمه.' }
+    ],
+    prep:{ min:2, goal:'g1', st:'الشرح المباشر', t:'تشرح المدربة التعريف وقدرات الذكاء الاصطناعي الثلاث.', s:'تدوّن المتدربات التعريف.', ev:'عرّفي الذكاء الاصطناعي بأسلوبكِ.' } },
+
+  { id:'s-gen', type:'story', tag:'✨ الذكاء الاصطناعي التوليدي', title:'من «يحلّل»… إلى «يُنشئ»', color:C.violet,
+    lead:'<b>الذكاء الاصطناعي التوليدي Generative AI</b> نوع من الذكاء الاصطناعي <b>يُنشئ محتوى جديدًا</b> استجابةً لأمر نكتبه بلغتنا العادية، وهو النوع الذي غيّر طريقة عملنا في التعليم.',
+    cols:4, items:[
+      { icon:'📝', t:'نصوص', color:C.blue, d:'خطط دروس، أسئلة، قصص، رسائل، ملخصات.' },
+      { icon:'🖼️', t:'صور', color:C.pink, d:'رسوم توضيحية ووسائل بصرية للدروس.' },
+      { icon:'🔊', t:'أصوات', color:C.teal, d:'تحويل النص إلى كلام، وتعليق صوتي.' },
+      { icon:'🎞️', t:'فيديو', color:C.orange, d:'مقاطع قصيرة وعروض متحركة.' }
+    ],
+    note:'من أشهر أدواته: <b>ChatGPT</b> و<b>Gemini</b> و<b>Claude</b> و<b>Copilot</b>، وأدوات التصميم الذكية مثل <b>Canva</b>.', noteIcon:'🧰',
+    prep:{ min:2, goal:'g1', st:'الشرح المباشر', t:'توضح المدربة الفرق بين الذكاء الاصطناعي عمومًا والتوليدي، وتعرض أمثلة على الأدوات.', s:'تتابع المتدربات وتذكر أدوات جرّبنها.', ev:'ما الفرق بين الذكاء الاصطناعي والذكاء الاصطناعي التوليدي؟' } },
+
+  { id:'s-how', type:'flow', tag:'⚙️ خلف الكواليس', title:'كيف يكتب المساعد الذكي إجابته؟',
+    steps:[
+      { icon:'📚', t:'تعلّم من نصوص هائلة', color:C.blue, d:'دُرّب على كميات ضخمة من الكتب والمقالات والمواقع بلغات متعددة.' },
+      { icon:'🔮', t:'يتنبأ بالكلمة التالية', color:C.teal, d:'يكتب الإجابة كلمةً بعد كلمة حسب الأرجح إحصائيًا… فهو لا «يعرف» كما نعرف نحن.' },
+      { icon:'⚠️', t:'لذلك قد يخطئ بثقة', color:C.red, d:'قد يختلق معلومة أو مرجعًا غير موجود بأسلوب مقنع جدًا.' }
+    ],
+    note:'هذه الظاهرة تسمى <b>الهلوسة Hallucination</b>، ولهذا تبقى <b>مراجعة المعلمة</b> خطوة لا غنى عنها.', noteIcon:'🌀',
+    prep:{ min:2, goal:'g1', st:'الشرح بالتسلسل', t:'تشرح المدربة آلية عمل النماذج اللغوية بتشبيهها بلوحة المفاتيح الذكية في الجوال لكن بحجم أكبر بكثير.', s:'تتابع المتدربات.', ev:'لماذا يجب أن نتحقق من إجابات المساعد؟' } },
+
+  /* ===================== مجالات التوظيف ===================== */
+
+  { id:'s-uses', type:'story', tag:'🏫 توظيفه في التعليم', title:'ستة مجالات يوفّر فيها وقتكِ',
+    items:[
+      { icon:'📝', t:'التخطيط للدروس', color:C.blue, d:'اقتراح أهداف وتمهيد وأنشطة واستراتيجيات تدريس.', ex:'«خطة درس عن الكسور العشرية للصف الخامس»' },
+      { icon:'❓', t:'بناء التقويم', color:C.teal, d:'أسئلة متنوعة بمستويات بلوم المختلفة مع مفتاح الإجابة.', ex:'«10 أسئلة صح وخطأ عن الجهاز الهضمي»' },
+      { icon:'🌈', t:'التعليم المتمايز', color:C.orange, d:'تبسيط نص لطالبة تحتاج دعمًا، أو إثراؤه لطالبة متفوقة.', ex:'«بسّطي هذه الفقرة لمستوى الصف الثالث»' },
+      { icon:'💬', t:'التغذية الراجعة', color:C.pink, d:'ملاحظات بنّاءة على كتابات الطالبات وفق معايير تحددينها.', ex:'«اقترحي ملاحظتين إيجابيتين وملاحظة للتحسين»' },
+      { icon:'🎨', t:'الوسائل والمحتوى', color:C.sky, d:'صور توضيحية وقصص وألغاز وأفكار ألعاب تعليمية.', ex:'«قصة قصيرة تشرح دورة حياة الفراشة»' },
+      { icon:'📨', t:'المهام الإدارية', color:C.navy, d:'رسائل أولياء الأمور والتقارير والإعلانات المدرسية.', ex:'«رسالة ودية عن موعد الاختبارات»' }
+    ],
+    prep:{ min:3, goal:'g1', st:'العرض بالأمثلة', t:'تعرض المدربة المجالات الستة مع مثال أمر لكل مجال، وتربطها بتخصصات المتدربات.', s:'تتابع المتدربات وتدوّن ما يناسب تخصصاتهن.', ev:'اذكري ثلاثة مجالات لتوظيف الذكاء الاصطناعي في التعليم.' } },
+
+  { id:'s-diff', type:'chat', tag:'🌈 مثال تطبيقي', title:'التعليم المتمايز في دقيقة واحدة', tool:'المساعد الذكي',
+    msgs:[
+      { who:'u', t:'هذه فقرة عن دورة الماء من كتاب العلوم للصف الرابع. اكتبي منها نسختين: نسخة مبسطة بجمل قصيرة لطالبة تحتاج دعمًا، ونسخة إثرائية تضيف معلومة جديدة لطالبة متفوقة.' },
+      { who:'a', t:'<b>🌱 النسخة المبسطة:</b> الشمس تُسخّن الماء. الماء يصير بخارًا ويصعد للسماء. البخار يبرد ويصير غيومًا. ينزل المطر… ثم يعود الماء من جديد! 💧' },
+      { who:'a', t:'<b>🚀 النسخة الإثرائية:</b> … وهل تعلمين أن قطرة الماء قد تبقى في المحيط آلاف السنين قبل أن تتبخر؟' }
+    ],
+    side:[
+      { t:'⏱️ توفير الوقت', color:C.teal, d:'ما كان يستغرق ساعة أصبح يستغرق دقيقة.' },
+      { t:'🎯 مراعاة الفروق', color:C.orange, d:'كل طالبة تصل للمفهوم نفسه بمستوى يناسبها.' },
+      { t:'🔍 دور المعلمة', color:C.blue, d:'تراجع الدقة العلمية وتكيّف الصياغة لطالباتها قبل الاستخدام.' }
+    ],
+    prep:{ min:2, goal:'g1', st:'العرض العملي', t:'تعرض المدربة المثال، ويُفضّل تنفيذه مباشرة أمام المتدربات بإحدى الأدوات.', s:'تشاهد المتدربات التطبيق.', ev:'—' } },
+
+  /* ===================== ثانيًا: الأمر النصي ===================== */
+
+  { id:'s-prompt', type:'story', tag:'✍️ ثانيًا: الأمر النصي Prompt', title:'سرّ الإجابة الجيدة… أمر جيد', color:C.teal,
+    lead:'<b>الأمر النصي (Prompt)</b> هو التعليمات التي نكتبها للمساعد الذكي. وكلما كان الأمر <b>واضحًا ومحددًا</b> ويتضمن <b>السياق المناسب</b>، كانت الإجابة أدق وأكثر فائدة.',
+    note:'تخيّلي أنكِ تطلبين المساعدة من <b>زميلة جديدة لا تعرف طالباتكِ</b>: ستخبرينها بالمادة والصف والمستوى والشكل المطلوب… وهكذا نتعامل مع المساعد الذكي تمامًا.', noteIcon:'👩‍🏫',
+    prep:{ min:1, goal:'g2', st:'الشرح بالتشبيه', t:'تشرح المدربة مفهوم الأمر النصي وتربط جودته بجودة الناتج.', s:'تتابع المتدربات.', ev:'لماذا يحتاج الأمر إلى سياق؟' } },
+
+  { id:'s-elements', type:'flow', tag:'🧱 بناء الأمر', title:'العناصر الخمسة للأمر الفعّال',
+    steps:[
+      { icon:'🎭', t:'الدور', en:'Role', color:C.blue, d:'من يتحدث؟', ex:'«أنتِ معلمة لغتي للصف الثالث»' },
+      { icon:'🎯', t:'المهمة', en:'Task', color:C.teal, d:'ماذا تريدين؟', ex:'«اكتبي قصة قصيرة»' },
+      { icon:'🧭', t:'السياق', en:'Context', color:C.orange, d:'لمن ولماذا؟', ex:'«تعزز مهارة التنوين لطالبات مستواهن متوسط»' },
+      { icon:'📋', t:'الصيغة', en:'Format', color:C.pink, d:'بأي شكل؟ وبأي نوع ملف؟', ex:'«في 6 أسطر مع 3 أسئلة فهم، في ملف Word»' },
+      { icon:'🚧', t:'القيود', en:'Constraints', color:C.violet, d:'ما الشروط؟', ex:'«بلغة بسيطة وقيم إيجابية»' }
+    ],
+    prep:{ min:3, goal:'g2', st:'الشرح بالتسلسل', t:'تشرح المدربة العناصر الخمسة بمثال متصل، وتوضح أن الترتيب مرن والمهم اكتمال العناصر.', s:'تدوّن المتدربات العناصر.', ev:'اذكري عناصر الأمر الفعّال.' } },
+
+  { id:'s-compare', type:'table', tag:'⚖️ المقارنة', title:'أمر ضعيف… وأمر فعّال',
+    cols:[ { t:'😕 أمر ضعيف', color:C.red }, { t:'🤩 أمر فعّال', color:C.green } ], cls:['bad','good'],
+    rows:[
+      { k:'🎭 الدور', v:['غير محدد','أنتِ معلمة رياضيات خبيرة في المرحلة الابتدائية'] },
+      { k:'🎯 المهمة', v:['اكتب أسئلة','اكتبي 8 أسئلة اختيار من متعدد'] },
+      { k:'🧭 السياق', v:['عن الكسور','درس جمع الكسور متحدة المقامات للصف الخامس'] },
+      { k:'📋 الصيغة', v:['غير محددة','في جدول: السؤال، الخيارات، الإجابة، مستوى بلوم'] },
+      { k:'🚧 القيود', v:['لا يوجد','أمثلة من الحياة اليومية، وصعوبة متدرجة'] },
+      { k:'📤 الناتج', v:['أسئلة عامة قد لا تناسب طالباتكِ','أسئلة جاهزة للمراجعة والاستخدام'] }
+    ],
+    prep:{ min:2, goal:'g2', st:'المقارنة', t:'تعرض المدربة الأمرين جنبًا إلى جنب، ويُفضّل تجربتهما مباشرة لإظهار الفرق في الناتج.', s:'تلاحظ المتدربات الفرق.', ev:'ما العناصر التي جعلت الأمر الثاني أفضل؟' } },
+
+  { id:'s-example', type:'chat', tag:'💬 مثال كامل', title:'أمر فعّال… وناتجه', tool:'المساعد الذكي',
+    msgs:[
+      { who:'u', t:'<mark style="--c:#5B5BF7">أنتِ معلمة علوم خبيرة.</mark> <mark style="--c:#13C6A3">اكتبي نشاطًا تمهيديًا</mark> <mark style="--c:#FF8A3D">لدرس «الكثافة» للصف الأول المتوسط، يثير فضول الطالبات في 5 دقائق.</mark> <mark style="--c:#FF5FA2">اعرضيه في خطوات مرقمة مع الأدوات المطلوبة،</mark> <mark style="--c:#9B5CF6">باستخدام أدوات متوفرة في المنزل.</mark>' },
+      { who:'a', t:'<b>🧪 نشاط: «لماذا تطفو البيضة؟»</b><br>الأدوات: كأسان، ماء، ملح، بيضتان.<br>1) ضعي بيضة في كأس ماء عادي… تغوص!<br>2) أذيبي 5 ملاعق ملح في الكأس الثاني…<br>3) ضعي البيضة الثانية… إنها تطفو! 🤯<br>4) اسألي: ما الذي تغيّر؟' }
+    ],
+    side:[
+      { t:'🎭 الدور', color:C.blue, d:'معلمة علوم خبيرة' },
+      { t:'🎯 المهمة', color:C.teal, d:'نشاط تمهيدي' },
+      { t:'🧭 السياق', color:C.orange, d:'درس الكثافة، أول متوسط، 5 دقائق' },
+      { t:'📋 الصيغة', color:C.pink, d:'خطوات مرقمة مع الأدوات' },
+      { t:'🚧 القيود', color:C.violet, d:'أدوات منزلية متوفرة' }
+    ],
+    prep:{ min:2, goal:'g2', st:'تحليل مثال', t:'تحلل المدربة الأمر بالألوان وتوضح كيف انعكس كل عنصر على الناتج.', s:'تتابع المتدربات التحليل.', ev:'حددي عناصر الأمر في المثال.' } },
+
+  { id:'s-output', type:'story', tag:'📦 حددي شكل النتيجة', title:'اذكري نوع الناتج الذي تريدينه', color:C.pink,
+    lead:'اكتبي في الأمر <b>شكل النتيجة</b>، وإلا سيكتب المساعد نصًا داخل المحادثة تنسخينه وتنسّقينه بنفسكِ.',
+    cols:5, items:[
+      { icon:'📄', t:'ملف Word', en:'.docx', color:C.blue, d:'أوراق عمل وخطط قابلة للتعديل.', ex:'«…في ملف Word بصيغة docx»' },
+      { icon:'📕', t:'ملف PDF', en:'.pdf', color:C.red, d:'للطباعة دون تغيّر التنسيق.', ex:'«…في ملف PDF جاهز للطباعة A4»' },
+      { icon:'🖼️', t:'صورة', en:'.png / .jpg', color:C.orange, d:'وسائل بصرية وملصقات.', ex:'«…صمّمي صورة توضيحية مربعة»' },
+      { icon:'🔊', t:'صوت', en:'.mp3', color:C.teal, d:'قصص مسموعة وتعليق صوتي.', ex:'«…حوّلي النص إلى ملف صوتي»' },
+      { icon:'🎞️', t:'فيديو', en:'.mp4', color:C.violet, d:'مقاطع تعليمية قصيرة.', ex:'«…مقطع فيديو مدته 30 ثانية»' }
+    ],
+    note:'Claude وChatGPT ينشئان ملفات <b>Word وPDF</b>، وChatGPT يولّد <b>الصور</b>، أما <b>الصوت والفيديو</b> فغالبًا يحتاجان أدوات متخصصة.', noteIcon:'🧰',
+    prep:{ min:2, goal:'g2', st:'الشرح بالأمثلة', t:'توضح المدربة أهمية ذكر نوع الناتج وصيغته (docx – pdf – صورة – صوت – فيديو) مع مثال لكل نوع.', s:'تدوّن المتدربات الصيغ وأمثلتها.', ev:'لماذا نذكر نوع الملف في الأمر؟' } },
+
+  { id:'s-output-ex', type:'duel', tag:'🆚 مثال على Claude أو ChatGPT', title:'نفس الطلب… ونتيجتان مختلفتان', tool:'Claude / ChatGPT',
+    sides:[
+      { label:'😕 أمر ضعيف', tool:'Claude', color:C.red,
+        msgs:[
+          { who:'u', t:'اكتب ورقة عمل عن الكسور' },
+          { who:'shot', t:'<img src="assets/examples/claude-weak-word.png" alt="نتيجة الأمر الضعيف في Claude">' }
+        ],
+        verdict:'⚠️ ورقة منسقة لكنها <b>عامة</b>: الصف غير محدد، وتجمع كل مهارات الكسور في ورقة واحدة، ولم تُنتج ملف docx.' },
+      { label:'🤩 أمر جيد', tool:'Claude', color:C.green,
+        msgs:[
+          { who:'u', t:'أنتِ معلمة رياضيات للصف الخامس. صمّمي ورقة عمل عن جمع الكسور متحدة المقامات فيها 6 تمارين متدرجة وجدول للإجابة ومكان لاسم الطالبة. <b>أريد النتيجة ملف Word بصيغة docx</b> بحجم A4 جاهزًا للطباعة.' },
+          { who:'shot', t:'<img src="assets/examples/claude-strong-word.png" alt="نتيجة الأمر الجيد في Claude">' }
+        ],
+        verdict:'✅ ملف <b>docx</b> للصف الخامس على مهارة واحدة: قاعدة ومثال، وتمارين متدرجة (سهل · متوسط · صعب)، وخانة للدرجة.' }
+    ],
+    prep:{ min:3, goal:'g2', st:'المقارنة العملية', t:'تنفذ المدربة الأمرين مباشرة في Claude أو ChatGPT أمام المتدربات، وتعرض الفرق بين نص داخل المحادثة وملف docx جاهز. ويمكن تكرار المثال بطلب PDF.', s:'تشاهد المتدربات الفرق بين النتيجتين.', ev:'أعيدي كتابة الأمر الأول ليُنتج ملف PDF.' } },
+
+  { id:'s-image-ex', type:'duel', tag:'🖼️ مثال على ChatGPT', title:'طلب صورة: ماذا يحدث عندما لا نحدد؟',
+    sides:[
+      { label:'😕 أمر ضعيف', tool:'ChatGPT', color:C.red,
+        msgs:[
+          { who:'u', t:'صورة عن دورة الماء' },
+          { who:'shot fit', t:'<img src="assets/examples/chatgpt-weak-image.png" alt="نتيجة الأمر الضعيف في ChatGPT">' }
+        ],
+        verdict:'⚠️ صورة جميلة… لكن <b>الأداة اختارت عنا</b>: المقاس أفقي، والأسلوب واقعي مزدحم بالتفاصيل، والصف غير محدد.' },
+      { label:'🤩 أمر جيد', tool:'ChatGPT', color:C.green,
+        msgs:[
+          { who:'u', t:'صمّمي صورة توضيحية <b>مربعة</b> لدورة الماء لطالبات <b>الصف الرابع</b>، بأسلوب <b>كرتوني بسيط</b> وألوان هادئة، توضح المراحل الأربع (التبخر، التكاثف، الهطول، الجريان) بأسهم واضحة وأسماء المراحل باللغة العربية.' },
+          { who:'shot fit', t:'<img src="assets/examples/chatgpt-strong-image.png" alt="نتيجة الأمر الجيد في ChatGPT">' }
+        ],
+        verdict:'✅ <b>نحن قررنا</b>: صورة مربعة، بأسلوب كرتوني بسيط يناسب الصف الرابع، وبمصطلح «الجريان» كما طلبنا.' }
+    ],
+    prep:{ min:3, goal:'g2', st:'المقارنة العملية', t:'تعرض المدربة الأمرين في ChatGPT وتوضح أن الأداة القوية تعطي صورة جميلة حتى مع الأمر الضعيف، لكن الأمر الجيد يجعل المعلمة هي من تقرر المقاس والأسلوب والمستوى والمصطلحات.', s:'تقارن المتدربات بين الصورتين.', ev:'ما الذي حدده الأمر الجيد ولم يحدده الضعيف؟' } },
+
+  { id:'s-excel-ex', type:'duel', tag:'📊 مثال على Claude: تحليل ملف Excel', title:'تحليل النتائج: وصف… أم قرار؟',
+    sides:[
+      { label:'😕 أمر ضعيف', tool:'Claude', color:C.red,
+        msgs:[
+          { who:'u', t:'📎 درجات-الصف-الخامس.xlsx<br>حلل هذا الملف' },
+          { who:'shot', t:'<img src="assets/examples/claude-weak-excel.png" alt="نتيجة الأمر الضعيف في Claude">' }
+        ],
+        verdict:'⚠️ الأرقام صحيحة، لكنه <b>وصف فقط</b>: متوسطات وتقديرات، دون خطة علاجية أو توصيات أو ملف.' },
+      { label:'🤩 أمر جيد', tool:'Claude', color:C.green,
+        msgs:[
+          { who:'u', t:'📎 درجات-الصف-الخامس.xlsx<br>أنتِ مشرفة تربوية… استخرجي: المتوسطات ونسبة النجاح، <b>أضعف مهارة</b>، الطالبات اللاتي يحتجن <b>خطة علاجية</b> والمتفوقات، <b>البيانات الناقصة</b>، و<b>3 توصيات</b>. أريد النتيجة <b>ملف Excel بصيغة xlsx</b> فيه ملخص ورسم بياني.' },
+          { who:'shot', t:'<img src="assets/examples/claude-strong-excel-p1.png" alt="نتيجة الأمر الجيد في Claude">' }
+        ],
+        verdict:'✅ <b>قرارات لا أرقام فقط</b>: أضعف مهارة، ومن تحتاج علاجًا، والبيانات الناقصة، وتوصيات — في ملف Excel.' }
+    ],
+    prep:{ min:3, goal:'g2', st:'المقارنة العملية', t:'تعرض المدربة الأمرين على ملف الدرجات التجريبي (أسماء وهمية)، وتوضح أن الأمر الجيد يحوّل الأرقام إلى قرارات: من تحتاج علاجًا؟ وما المهارة الأضعف؟ وماذا نفعل؟ وتذكّر: لا يُرفع كشف درجات حقيقي بأسماء الطالبات.', s:'تقارن المتدربات بين النتيجتين.', ev:'ما الأسئلة التي أضافها الأمر الجيد للتحليل؟' } },
+
+  { id:'s-excel-gallery', type:'gallery', tag:'📊 نتيجة الأمر الجيد', title:'ماذا أعطانا الأمر الجيد؟',
+    items:[
+      { img:'assets/examples/claude-strong-excel-data.png', color:C.blue, t:'🗂️ ورقة الدرجات', d:'أضاف عمودَي <b>التقدير</b> و<b>الحالة</b>، ولوّن الخلايا الفارغة بالأصفر.' },
+      { img:'assets/examples/claude-strong-excel-p1.png', color:C.orange, t:'📉 الملخص والمهارة الأضعف', d:'نسبة النجاح لكل عمود، و<b>الاختبار القصير 2</b> أضعف مهارة (55٪)، و6 طالبات يحتجن خطة علاجية.' },
+      { img:'assets/examples/claude-strong-excel-p2.png', color:C.green, t:'💡 الناقص والتوصيات', d:'نبّه إلى واجبات <b>شهد وسديم</b> الناقصة، واقترح 3 توصيات علاجية عملية.' }
+    ],
+    note:'لاحظي: <b>شهد</b> ظهرت ضمن من يحتجن علاجًا لأن خانة واجبها فارغة وحُسبت صفرًا، ونبّه Claude إلى ذلك بنفسه: «تحقّقي منها قبل اعتماد وضعها». القرار النهائي دائمًا للمعلمة 🧑‍🏫', noteIcon:'🔍',
+    prep:{ min:3, goal:'g2', st:'تحليل النتيجة', t:'تكبّر المدربة كل صورة بالضغط عليها، وتعرض ما أضافه الأمر الجيد، وتتوقف عند حالة شهد مثالًا على أهمية مراجعة المعلمة.', s:'تتابع المتدربات وتناقش الحالة.', ev:'لماذا لا نعتمد تصنيف شهد مباشرة؟' } },
+
+  { id:'s-ppt-ex', type:'duel', tag:'📽️ مثال على Claude: عرض PowerPoint', title:'عرض تقديمي… لمن؟',
+    sides:[
+      { label:'😕 أمر ضعيف', tool:'Claude', color:C.red,
+        msgs:[
+          { who:'u', t:'سوي عرض عن الصلاة' },
+          { who:'shot fit', t:'<img src="assets/examples/claude-weak-ppt.png" alt="نتيجة الأمر الضعيف في Claude">' }
+        ],
+        verdict:'⚠️ عرض أنيق من 13 شريحة… لكنه <b>للكبار</b>: أركان الصلاة الـ14 والواجبات والفرق بين الركن والواجب، ولا يناسب طالبات الابتدائي.' },
+      { label:'🤩 أمر جيد', tool:'Claude', color:C.green,
+        msgs:[
+          { who:'u', t:'أنتِ معلمة دراسات إسلامية <b>للصف الثالث الابتدائي</b>. صمّمي عرضًا من <b>8 شرائح</b> عن <b>شروط الصلاة</b>: عنوان، وأهداف، وشريحة لكل شرط مع مثال من حياة الطالبة، وسؤال تفاعلي، وختام. <b>جمل قصيرة وخط كبير</b>. أريد النتيجة <b>ملف PowerPoint بصيغة pptx</b>.' },
+          { who:'shot fit', t:'<img src="assets/examples/claude-strong-ppt.png" alt="نتيجة الأمر الجيد في Claude">' }
+        ],
+        verdict:'✅ <b>8 شرائح للصف الثالث</b>: خط كبير، وأيقونة و«مثال من حياتي» لكل شرط، وسؤال تفاعلي، وختام «أحسنتِ يا بطلة!».' }
+    ],
+    prep:{ min:3, goal:'g2', st:'المقارنة العملية', t:'تكبّر المدربة نتيجة الأمر الضعيف وتسأل: هل يناسب هذا العرض طالبة في الصف الثالث؟ ثم تعرض نتيجة الأمر الجيد وتوضح أثر تحديد المرحلة وعدد الشرائح والموضوع الفرعي.', s:'تقارن المتدربات بين العرضين.', ev:'ما العناصر التي جعلت العرض الثاني مناسبًا للطالبات؟' } },
+
+  { id:'s-iterate', type:'story', tag:'🔁 التحسين بالمحادثة', title:'الأمر الأول بداية… لا نهاية', color:C.sky,
+    lead:'التعامل مع المساعد الذكي <b>محادثة</b> وليس أمرًا واحدًا. إذا لم يناسبكِ الناتج الأول، تابعي بأوامر قصيرة حتى تصلي للنتيجة المطلوبة؛ وهذا يسمى <b>التحسين التكراري Iteration</b>.',
+    cols:4, items:[
+      { icon:'🪶', t:'بسّطي', color:C.teal, ex:'«بسّطي الأسئلة لتناسب مستوى الصف الرابع»' },
+      { icon:'➕', t:'أضيفي', color:C.orange, ex:'«أضيفي مثالًا من الحياة اليومية لكل سؤال»' },
+      { icon:'✂️', t:'اختصري', color:C.pink, ex:'«اختصري الخطة إلى صفحة واحدة»' },
+      { icon:'🔄', t:'غيّري الصيغة', color:C.blue, ex:'«حوّلي الأسئلة إلى جدول قابل للطباعة»' }
+    ],
+    prep:{ min:2, goal:'g2', st:'الشرح بالأمثلة', t:'تشرح المدربة مفهوم التحسين التكراري وتعرض أوامر المتابعة الأربعة.', s:'تتابع المتدربات.', ev:'اكتبي أمر متابعة لتحسين ناتج غير مناسب.' } },
+
+  /* ===================== ثالثًا: الاستخدام الآمن ===================== */
+
+  { id:'s-halluc', type:'story', tag:'🌀 ثالثًا: الاستخدام الآمن', title:'الهلوسة: عندما يخطئ المساعد بثقة', color:C.red,
+    lead:'<b>الهلوسة Hallucination</b> أن يولّد المساعد معلومات أو أرقامًا أو مراجع <b>غير صحيحة</b> بأسلوب مقنع تمامًا؛ كأن يذكر كتابًا ومؤلفًا لا وجود لهما.',
+    items:[
+      { icon:'📖', t:'قارني بالمصدر', color:C.blue, d:'تحققي من المعلومة بالكتاب المدرسي أو مصدر رسمي موثوق.' },
+      { icon:'🔢', t:'دققي الأرقام والتواريخ', color:C.orange, d:'الأرقام والتواريخ والأسماء أكثر ما يقع فيه الخطأ.' },
+      { icon:'🔗', t:'افتحي المراجع', color:C.teal, d:'لا تعتمدي مرجعًا قبل أن تتأكدي أنه موجود فعلًا.' }
+    ],
+    prep:{ min:2, goal:'g3', st:'الشرح بالأمثلة', t:'تشرح المدربة الهلوسة بمثال واقعي، وتعرض طرق التحقق الثلاث.', s:'تتابع المتدربات.', ev:'كيف نتحقق من معلومة ولّدها المساعد؟' } },
+
+  { id:'s-safe', type:'table', tag:'🛡️ آمن أم خطِر؟', title:'مواقف من الواقع المدرسي',
+    cols:[ { t:'✅ استخدام آمن', color:C.green }, { t:'⛔ استخدام خطِر', color:C.red } ], cls:['good','bad'],
+    rows:[
+      { k:'📝 التحضير', v:['توليد أفكار نشاط تمهيدي لدرس النباتات','طباعة الناتج للطالبات دون قراءته'] },
+      { k:'🪪 البيانات', v:['تبسيط نص علمي دون ذكر اسم أي طالبة','إدخال أسماء الطالبات ودرجاتهن لكتابة التقارير'] },
+      { k:'📖 المعلومات', v:['مراجعة الأسئلة وتصحيح أخطائها قبل الاستخدام','نقل معلومة تاريخية دون التحقق من مصدر موثوق'] },
+      { k:'🩺 الخصوصية', v:['صياغة رسالة عامة لأولياء الأمور','كتابة تفاصيل الحالة الصحية لطالبة لطلب نصيحة'] },
+      { k:'🧮 التقويم', v:['اقتراح معايير تقييم تراجعها المعلمة','اعتماد درجات صححها الذكاء الاصطناعي دون مراجعة'] }
+    ],
+    prep:{ min:2, goal:'g3', st:'المقارنة', t:'تعرض المدربة المواقف وتؤكد أن البيانات الشخصية للطالبات لا تُدخل في أدوات الذكاء الاصطناعي العامة.', s:'تتابع المتدربات.', ev:'اذكري موقفين للاستخدام الخطِر.' } },
+
+  { id:'s-rules', type:'story', tag:'⚖️ أخلاقيات الاستخدام', title:'خمس قواعد ذهبية للمعلمة', cols:5,
+    items:[
+      { icon:'🔐', t:'الخصوصية', color:C.navy, d:'لا أسماء ولا درجات ولا أرقام هويات ولا معلومات صحية أو عائلية للطالبات.' },
+      { icon:'🔍', t:'التحقق', color:C.blue, d:'راجعي كل معلومة من مصدر موثوق قبل استخدامها.' },
+      { icon:'⚖️', t:'الانتباه للتحيز', color:C.orange, d:'استبعدي الصور النمطية وما لا يناسب قيمنا وثقافتنا.' },
+      { icon:'🧑‍🏫', t:'الإنسان في الحلقة', color:C.teal, d:'القرار النهائي والتقويم والحكم التربوي للمعلمة دائمًا.' },
+      { icon:'🎓', t:'النزاهة الأكاديمية', color:C.pink, d:'وضّحي لطالباتكِ متى يُسمح بالاستخدام وكيف يُفصح عنه.' }
+    ],
+    note:'للاستزادة: مبادئ أخلاقيات الذكاء الاصطناعي الصادرة عن <b>الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)</b>.', noteIcon:'📘',
+    prep:{ min:2, goal:'g3', st:'الشرح المباشر', t:'تشرح المدربة القواعد الخمس بمثال واقعي لكل قاعدة.', s:'تدوّن المتدربات القواعد.', ev:'اذكري ثلاث قواعد للاستخدام الآمن.' } },
+
+  /* ===================== الختام ===================== */
+
+  { id:'s-summary', type:'story', tag:'🗺️ خلاصة اللقاء', title:'ماذا تعلّمنا اليوم؟',
+    items:[
+      { icon:'🤖', t:'الذكاء الاصطناعي', color:C.navy, d:'أنظمة تحاكي الذكاء البشري في التعلم والفهم واتخاذ القرار.' },
+      { icon:'✨', t:'التوليدي', color:C.violet, d:'ينشئ نصوصًا وصورًا وأصواتًا وفيديو استجابة لأمر نصي.' },
+      { icon:'🏫', t:'مجالات التوظيف', color:C.teal, d:'التخطيط، التقويم، التمايز، التغذية الراجعة، الوسائل، المهام الإدارية.' },
+      { icon:'✍️', t:'الأمر الفعّال', color:C.orange, d:'الدور + المهمة + السياق + الصيغة + القيود، ثم التحسين بالمحادثة.' },
+      { icon:'🌀', t:'الهلوسة', color:C.red, d:'معلومات مختلقة تبدو صحيحة… لذا نتحقق دائمًا.' },
+      { icon:'🛡️', t:'الاستخدام الآمن', color:C.sky, d:'الخصوصية، التحقق، التحيز، الإنسان في الحلقة، النزاهة.' }
+    ],
+    prep:{ min:2, goal:'g4', st:'التلخيص', t:'تلخص المدربة أفكار اللقاء الرئيسة وتعود للأهداف.', s:'تراجع المتدربات ملاحظاتهن.', ev:'—' } },
+
+  { id:'s-end', type:'closing', anim:'zoom', name:'الختام', icon:'🤖',
+    title:'الذكاء الاصطناعي يساعد… والمعلمة تقود ✨',
+    message:'أفضل نتيجة تأتي من أمر واضح، ومراجعة واعية، وحرص على طالباتنا',
+    tips:['✨ التوليدي ينشئ محتوى جديدًا','🎭🎯🧭📋🚧 عناصر الأمر الخمسة','🔁 حسّني الناتج بالمحادثة','🌀 احذري الهلوسة وتحققي','🔐 لا بيانات شخصية للطالبات','🧑‍🏫 القرار النهائي لكِ'],
+    rating:[
+      { e:'🤩', m:'رائع! أنتِ جاهزة لتوظيف الذكاء الاصطناعي في صفكِ 🤖' },
+      { e:'🙂', m:'جميل! جرّبي كتابة أمر لدرس الأسبوع القادم 💜' },
+      { e:'🤔', m:'لا بأس! سنتدرّب أكثر في اللقاء القادم 🌱' }
+    ],
+    prep:{ min:1, goal:'g4', st:'الختام', t:'تشكر المدربة المتدربات وتختم اللقاء.', s:'تقيّم المتدربات اللقاء.', ev:'التقويم الذاتي.' } }
+];
+</script>
+<script src="assets/studio.js"></script>
+<script>
+/* 🔍 تكبير صور النتائج بالضغط عليها — Esc أو الضغط في أي مكان للإغلاق */
+(function(){
+  const box=document.createElement('div'); box.id='zoomBox';
+  box.innerHTML='<button class="zx" title="إغلاق">✕</button><img alt="">';
+  document.body.appendChild(box);
+  const img=box.querySelector('img');
+  const close=()=>box.classList.remove('open');
+  document.addEventListener('click',e=>{
+    const shot=e.target.closest('.m.shot, .zoomable'); if(!shot) return;
+    e.stopPropagation(); img.src=shot.querySelector('img').src; box.classList.add('open');
+  });
+  box.addEventListener('click',e=>{ e.stopPropagation(); close(); });
+  window.addEventListener('keydown',e=>{ if(!box.classList.contains('open')) return; e.preventDefault(); e.stopImmediatePropagation(); if(e.key==='Escape'||e.key===' '||e.key==='Enter') close(); },true);
+})();
+</script>
+</body>
+</html>
