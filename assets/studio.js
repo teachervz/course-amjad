@@ -697,8 +697,8 @@ R.review = {
 R.closing = {
   html:s=>`<div class="closing"><div class="cl-ic rv">${s.icon||'🎨'}</div><h1 class="cl-title rv">${s.title}</h1><p class="cl-msg rv">${s.message}</p>
     <div class="cl-tips rv">${s.tips.map(t=>`<span class="chip lg">${t}</span>`).join('')}</div>
-    <div class="cl-rate rv"><span>كيف تقيّمين فهمكِ للدرس؟</span>${s.rating.map((r,k)=>`<button class="rate" data-k="${k}">${r.e}</button>`).join('')}</div>
-    <div class="rate-msg"></div></div>`,
+    ${s.rating?`<div class="cl-rate rv"><span>كيف تقيّمين فهمكِ للدرس؟</span>${s.rating.map((r,k)=>`<button class="rate" data-k="${k}">${r.e}</button>`).join('')}</div>
+    <div class="rate-msg"></div>`:''}</div>`,
   init:(sec,s)=>$$('.rate',sec).forEach(b=>b.onclick=()=>{
     $$('.rate',sec).forEach(x=>x.classList.remove('on')); b.classList.add('on');
     const m=$('.rate-msg',sec); m.textContent=s.rating[+b.dataset.k].m; retrigger(m,'shake'); sound.ding();
